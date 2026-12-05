@@ -62,7 +62,9 @@
         "https://github.com/nouraldeenaliramadan",
         "https://www.researchgate.net/profile/Nouraldeen-Ramadan",
         "https://www.goodreads.com/author/show/16430552",
-        "https://x.com/nouraldeenali19"
+        "https://x.com/nouraldeenali19",
+        "https://www.noor-book.com/u/nouraldeen-ramadan/books",
+        "https://sites.google.com/view/nouraldeen-ramadan"
       ],
       "identifier": {
         "@type": "PropertyValue",
@@ -172,10 +174,13 @@
     padding:6px 12px;border-radius:999px;background:var(--bg-card);
   }
   .hero-eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--teal-2);display:block}
+  .hero-grid>div{container-type:inline-size}
   h1{
     font-family:"IBM Plex Serif", Georgia, serif;
-    font-size:clamp(38px, 5.6vw, 56px);
-    line-height:1.08;letter-spacing:-.015em;
+    font-size:clamp(20px, 5.8vw, 40px);
+    font-size:clamp(20px, 7cqw, 40px);
+    white-space:nowrap;
+    line-height:1.12;letter-spacing:-.015em;
     margin:22px 0 4px;font-weight:700;color:var(--ink);
   }
   .hero-ar{
@@ -230,6 +235,18 @@
     .hero-grid{grid-template-columns:1fr;gap:30px;padding:40px 0 34px}
     .portrait-card{max-width:250px;margin:0 auto}
     .hero-facts{grid-template-columns:1fr;padding-bottom:34px}
+    .hero-actions{flex-direction:column;align-items:stretch}
+    .hero-actions .btn{width:100%}
+    .hero-meta{gap:6px 12px}
+    section{padding:38px 0 4px}
+    .section-head h2{font-size:25px}
+    .about-card{padding:20px 18px 16px}
+    .about-card p{font-size:16px}
+    .nour{padding:24px 20px}
+    .nour h2{font-size:26px}
+    .book{padding:17px}
+    footer{margin-top:44px}
+    .footer-inner{flex-direction:column;gap:16px}
   }
 
   /* ---------- NAV ---------- */
@@ -237,12 +254,19 @@
     position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 92%, transparent);
     backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
   }
-  .quicknav-inner{display:flex;gap:4px;flex-wrap:wrap;padding:8px 0}
-  .quicknav a{
-    flex:0 0 auto;text-decoration:none;color:var(--ink-2);font-size:14px;font-weight:600;
-    padding:9px 13px;border-radius:999px;min-height:38px;display:inline-flex;align-items:center;
+  .quicknav-inner{
+    display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;
+    padding:8px 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
   }
-  .quicknav a:hover{background:var(--bg-soft);color:var(--ink)}
+  .quicknav-inner::-webkit-scrollbar{display:none}
+  .quicknav a{
+    flex:0 0 auto;white-space:nowrap;text-decoration:none;color:var(--ink-2);
+    font-size:13.5px;font-weight:600;line-height:1;
+    padding:8px 12px;border-radius:999px;min-height:36px;
+    display:inline-flex;align-items:center;
+    background:var(--bg-card);border:1px solid var(--line);
+  }
+  .quicknav a:hover{border-color:var(--teal);color:var(--teal)}
 
   /* ---------- SECTIONS ---------- */
   section{padding:46px 0 8px}
@@ -287,7 +311,15 @@
   /* Interests */
   .interests{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
   @media (max-width:700px){.interests{grid-template-columns:repeat(2,1fr)}}
-  @media (max-width:420px){.interests{grid-template-columns:1fr 1fr;gap:10px}}
+  @media (max-width:420px){
+    .interests{grid-template-columns:1fr 1fr;gap:10px}
+    .interest{padding:13px 13px 11px}
+    .interest .dot{width:30px;height:30px;margin-bottom:8px}
+    .interest b{font-size:14.5px}
+    .interest span{font-size:12.5px}
+    .timeline li{padding:0 0 20px 32px}
+    .footer-links a{min-height:40px}
+  }
   .interest{
     border:1px solid var(--line);background:var(--bg-card);border-radius:var(--radius);
     padding:16px 16px 14px;
@@ -324,7 +356,15 @@
     display:grid;grid-template-columns:1fr 1fr;margin-top:22px;
     border-top:1px solid var(--line-soft);
   }
-  @media (max-width:640px){.clinic-grid{grid-template-columns:1fr}}
+  @media (max-width:640px){
+    .clinic-grid{grid-template-columns:1fr}
+    .clinic-top{padding:22px 20px 0}
+    .clinic-cell{padding:18px 20px 20px}
+    .clinic-foot{padding:18px 20px 22px;flex-direction:column;align-items:stretch}
+    .clinic-foot .btn{width:100%}
+    .clinic-phone{text-align:center}
+    .clinic h3{font-size:23px}
+  }
   .clinic-cell{padding:20px 30px 22px}
   .clinic-cell + .clinic-cell{border-left:1px solid var(--line-soft)}
   @media (max-width:640px){.clinic-cell + .clinic-cell{border-left:none;border-top:1px solid var(--line-soft)}}
@@ -396,6 +436,8 @@
   .p-icon.gh{background:#24292f;color:#fff}
   .p-icon.rg{background:#00ccbb;color:#00332e}
   .p-icon.gr{background:#372213;color:#f4f1ea}
+  .p-icon.nb{background:#8a5a2b;color:#fdf6ec}
+  .p-icon.gs{background:#4285f4;color:#fff}
   .p-icon.x{background:#000;color:#fff}
   .p-icon.mail{background:var(--teal-soft);color:var(--teal)}
   .profile-card b{display:block;font-size:16px;line-height:1.3}
@@ -440,7 +482,7 @@
         </div>
       </div>
       <figure class="portrait-card">
-        <img src="portrait.jpg" alt="Portrait of Dr Nouraldeen Ali Ramadan — light grey blazer, blue shirt and glasses" width="356" height="680" />
+        <img src="portrait.jpg" alt="Portrait of Dr Nouraldeen Ali Ramadan — light grey blazer, blue shirt and glasses" width="600" height="829" />
         <figcaption><b>Dr Nouraldeen Ali Ramadan</b>Neurology Resident · Founder of NOURology</figcaption>
       </figure>
     </div>
@@ -707,6 +749,16 @@
       <a class="profile-card" href="https://www.goodreads.com/author/show/16430552" target="_blank" rel="noopener">
         <span class="p-icon gr">g</span>
         <span><b>Goodreads</b><span>Author page — books &amp; translations</span></span>
+        <span class="go">→</span>
+      </a>
+      <a class="profile-card" href="https://www.noor-book.com/u/nouraldeen-ramadan/books" target="_blank" rel="noopener">
+        <span class="p-icon nb">ن</span>
+        <span><b>Noor Book</b><span class="ar" lang="ar">مكتبة نور — كتب المؤلف</span></span>
+        <span class="go">→</span>
+      </a>
+      <a class="profile-card" href="https://sites.google.com/view/nouraldeen-ramadan" target="_blank" rel="noopener">
+        <span class="p-icon gs">G</span>
+        <span><b>Google Sites</b><span>Personal site — Google Sites</span></span>
         <span class="go">→</span>
       </a>
       <a class="profile-card" href="https://x.com/nouraldeenali19" target="_blank" rel="noopener">
