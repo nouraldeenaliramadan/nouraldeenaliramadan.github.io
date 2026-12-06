@@ -64,6 +64,7 @@
         "https://scholar.google.com/citations?user=WRxP8JQAAAAJ",
         "https://www.goodreads.com/author/show/16430552",
         "https://x.com/nouraldeenali19",
+        "https://youtube.com/@dr.nouraldeen_ali",
         "https://www.noor-book.com/u/nouraldeen-ramadan/books",
         "https://sites.google.com/view/nouraldeen-ramadan"
       ],
@@ -432,6 +433,10 @@
   .book-year.soon{background:var(--bg-soft);color:var(--ink-2);border-color:var(--line)}
   .book-meta{font-size:13px;font-weight:600;color:var(--teal-2);letter-spacing:.02em}
   .book p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.6}
+  .book-dl{margin-top:10px;align-self:flex-start;display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--teal);text-decoration:none;border:1px solid color-mix(in srgb, var(--teal) 30%, transparent);background:var(--teal-soft);padding:8px 12px;border-radius:8px;min-height:36px}
+  .book-dl:hover{background:var(--teal);color:#fff}
+  .book-dl small{font-size:12.5px;font-weight:500;color:var(--ink-3)}
+  .book-dl:hover small{color:rgba(255,255,255,.85)}
   .translator-note{
     margin-top:12px;background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px 18px;
     font-size:15.5px;color:var(--ink-2);line-height:1.65;
@@ -466,6 +471,7 @@
   .p-icon.nb{background:#8a5a2b;color:#fdf6ec}
   .p-icon.gs{background:#4285f4;color:#fff}
   .p-icon.x{background:#000;color:#fff}
+  .p-icon.yt{background:#ff0000;color:#fff}
   .p-icon.mail{background:var(--teal-soft);color:var(--teal)}
   .profile-card b{flex:1 1 auto;min-width:0;font-size:15px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .profile-card .go{margin-left:auto;flex:0 0 auto;color:var(--ink-3);font-size:15px;line-height:1;padding-left:4px}
@@ -716,16 +722,19 @@
         <div class="book-top"><div class="book-title" lang="ar">إلحاد</div><span class="book-year">2017</span></div>
         <div class="book-meta">NOVEL</div>
         <p>His first novel, published in 2017.</p>
+        <a class="book-dl" href="https://github.com/nouraldeenaliramadan/nouraldeenaliramadan.github.io/releases/download/books/ilhad.pdf" download>Download PDF <small>291 pages · 22.6 MB</small></a>
       </article>
       <article class="book">
         <div class="book-top"><div class="book-title" lang="ar">قناع واحد لخمسة وجوه</div><span class="book-year">2023</span></div>
         <div class="book-meta">PSYCHOLOGICAL NOVEL</div>
         <p>A psychological novel — one mask, five faces.</p>
+        <a class="book-dl" href="https://github.com/nouraldeenaliramadan/nouraldeenaliramadan.github.io/releases/download/books/qinaa-wahed-wa-khamsat-wogouh.pdf" download>Download PDF <small>428 pages · 2.2 MB</small></a>
       </article>
       <article class="book">
         <div class="book-top"><div class="book-title" lang="ar">نصف العالم لا أراه</div><span class="book-year">2023</span></div>
         <div class="book-meta">SHORT STORIES</div>
         <p>A short-story collection on how differently people perceive the world — “half the world I do not see.”</p>
+        <a class="book-dl" href="https://github.com/nouraldeenaliramadan/nouraldeenaliramadan.github.io/releases/download/books/nisf-al-alam-la-arahu.pdf" download>Download PDF <small>190 pages · 18.4 MB</small></a>
       </article>
       <article class="book">
         <div class="book-top"><div class="book-title" lang="ar">العالم من عين ذبابة</div><span class="book-year soon">Forthcoming</span></div>
@@ -805,6 +814,11 @@
       <a class="profile-card" href="https://x.com/nouraldeenali19" target="_blank" rel="noopener">
         <span class="p-icon x" aria-hidden="true">𝕏</span>
         <b>X (Twitter)</b>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="profile-card" href="https://youtube.com/@dr.nouraldeen_ali" target="_blank" rel="noopener">
+        <span class="p-icon yt" aria-hidden="true">▶</span>
+        <b>YouTube</b>
         <span class="go" aria-hidden="true">›</span>
       </a>
       <a class="profile-card" href="mailto:surgnour@gmail.com">
