@@ -441,6 +441,10 @@
   .translator-note .tr-title{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif;font-weight:700;font-size:17px;line-height:1.45;color:var(--ink);text-align:right}
   .translator-note .tr-author{font-size:13.5px;line-height:1.5;color:var(--ink-3);text-align:right}
   @media (max-width:760px){.translator-note{padding:14px 15px}.translator-note .tr-title{font-size:16px}.translator-note .tr-author{font-size:13px}}
+  @media (min-width:761px){
+    .translator-note .tr-item{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:18px}
+    .translator-note .tr-author{text-align:left}
+  }
 
   /* Profiles */
   .profiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
