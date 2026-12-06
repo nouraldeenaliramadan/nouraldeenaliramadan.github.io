@@ -436,11 +436,11 @@
     font-size:15.5px;color:var(--ink-2);line-height:1.65;
   }
   .translator-note b{color:var(--ink)}
-  .translator-note .tr-list{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}
-  .translator-note .tr-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:15px;line-height:1.6}
-  .translator-note .tr-list .t{color:var(--ink);font-weight:600}
-  .translator-note .tr-list .a{color:var(--ink-3)}
-  @media (max-width:760px){.translator-note{padding:14px 15px}.translator-note .tr-list li{font-size:14px}}
+  .translator-note .tr-list{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+  .translator-note .tr-item{display:grid;gap:1px}
+  .translator-note .tr-title{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif;font-weight:700;font-size:17px;line-height:1.45;color:var(--ink);text-align:right}
+  .translator-note .tr-author{font-size:13.5px;line-height:1.5;color:var(--ink-3);text-align:right}
+  @media (max-width:760px){.translator-note{padding:14px 15px}.translator-note .tr-title{font-size:16px}.translator-note .tr-author{font-size:13px}}
 
   /* Profiles */
   .profiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -733,10 +733,10 @@
     <div class="translator-note">
       <b>As a translator:</b> his translations into Arabic:
       <ul class="tr-list">
-        <li><span class="ar t" lang="ar">«هلوسات»</span><span class="a"><span class="ar" lang="ar">أوليفر ساكس</span> (Oliver Sacks)</span></li>
-        <li><span class="ar t" lang="ar">«أعد برمجة مخك»</span><span class="a"><span class="ar" lang="ar">چون ب. أردن</span> (John B. Arden)</span></li>
-        <li><span class="ar t" lang="ar">«المخطوطة الثامنة»</span><span class="a"><span class="ar" lang="ar">لورانس ب. براون</span> (Lawrence B. Brown)</span></li>
-        <li><span class="ar t" lang="ar">«خديعة الصهيونية»</span><span class="a"><span class="ar" lang="ar">لورانس ب. براون</span> (Lawrence B. Brown)</span></li>
+        <li class="tr-item"><div class="tr-title" dir="rtl" lang="ar">«هلوسات»</div><div class="tr-author" dir="ltr">أوليفر ساكس (Oliver Sacks)</div></li>
+        <li class="tr-item"><div class="tr-title" dir="rtl" lang="ar">«أعد برمجة مخك»</div><div class="tr-author" dir="ltr">چون ب. أردن (John B. Arden)</div></li>
+        <li class="tr-item"><div class="tr-title" dir="rtl" lang="ar">«المخطوطة الثامنة»</div><div class="tr-author" dir="ltr">لورانس ب. براون (Lawrence B. Brown)</div></li>
+        <li class="tr-item"><div class="tr-title" dir="rtl" lang="ar">«خديعة الصهيونية»</div><div class="tr-author" dir="ltr">لورانس ب. براون (Lawrence B. Brown)</div></li>
       </ul>
     </div>
   </section>
