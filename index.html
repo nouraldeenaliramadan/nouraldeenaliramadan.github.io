@@ -443,15 +443,18 @@
   @media (max-width:760px){.translator-note{padding:14px 15px}.translator-note .tr-en{font-size:13px}.translator-note .tr-ar{font-size:16px}}
 
   /* Profiles */
-  .profiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #profiles{padding-top:38px}
+  #profiles .section-head{margin-bottom:14px}
+  .profiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   @media (max-width:640px){.profiles{grid-template-columns:1fr}}
   .profile-card{
-    display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:inherit;
-    border:1px solid var(--line);background:var(--bg-card);border-radius:var(--radius);padding:18px;
-    min-height:44px;
+    display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;
+    border:1px solid var(--line);background:var(--bg-card);border-radius:10px;padding:0 12px;
+    min-height:58px;
   }
-  .profile-card:hover{border-color:var(--teal)}
-  .p-icon{width:44px;height:44px;flex:0 0 44px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:15px}
+  .profile-card:hover{border-color:var(--teal);background:var(--bg-soft)}
+  .p-icon{width:30px;height:30px;flex:0 0 30px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:12px}
+  .p-icon svg{width:18px;height:18px}
   .p-icon.li{background:#0a66c2;color:#fff}
   .p-icon.or{background:#a6ce39;color:#1a2b00}
   .p-icon.fb{background:#1877f2;color:#fff}
@@ -463,9 +466,10 @@
   .p-icon.gs{background:#4285f4;color:#fff}
   .p-icon.x{background:#000;color:#fff}
   .p-icon.mail{background:var(--teal-soft);color:var(--teal)}
-  .profile-card b{display:block;font-size:16px;line-height:1.3}
-  .profile-card span{display:block;font-size:14px;color:var(--ink-3);margin-top:2px;line-height:1.45;word-break:break-word}
-  .profile-card .go{margin-left:auto;color:var(--ink-3);font-size:18px;line-height:1;padding-top:2px}
+  .p-body{flex:1 1 auto;min-width:0;overflow:hidden}
+  .profile-card b{display:block;font-size:15px;font-weight:600;line-height:1.25}
+  .p-meta{display:block;font-size:12px;color:var(--ink-3);line-height:1.35;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .profile-card .go{margin-left:auto;flex:0 0 auto;color:var(--ink-3);font-size:15px;line-height:1;padding-left:4px}
 
   footer{margin-top:54px;border-top:1px solid var(--line);padding:26px 0 36px}
   .footer-inner{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start}
@@ -751,63 +755,63 @@
     <div class="profiles">
       <a class="profile-card" href="https://www.linkedin.com/in/nouraldeen-ramadan" target="_blank" rel="noopener">
         <span class="p-icon li">in</span>
-        <span><b>LinkedIn</b><span>linkedin.com/in/nouraldeen-ramadan — professional profile &amp; posts</span></span>
-        <span class="go">→</span>
+        <span class="p-body"><b>LinkedIn</b><span class="p-meta">linkedin.com/in/nouraldeen-ramadan</span></span>
+        <span class="go" aria-hidden="true">›</span>
       </a>
       <a class="profile-card" href="https://orcid.org/0009-0008-3481-9803" target="_blank" rel="noopener">
         <span class="p-icon or">iD</span>
-        <span><b>ORCID</b><span>orcid.org/0009-0008-3481-9803 — permanent researcher record</span></span>
-        <span class="go">→</span>
+        <span class="p-body"><b>ORCID</b><span class="p-meta">orcid.org/0009-0008-3481-9803</span></span>
+        <span class="go" aria-hidden="true">›</span>
       </a>
       <a class="profile-card" href="https://www.facebook.com/NOURology1" target="_blank" rel="noopener">
         <span class="p-icon fb">f</span>
-        <span><b>NOURology — Facebook</b><span>facebook.com/NOURology1 — neurology explained simply</span></span>
-        <span class="go">→</span>
+        <span class="p-body"><b>NOURology — Facebook</b><span class="p-meta">facebook.com/NOURology1</span></span>
+        <span class="go" aria-hidden="true">›</span>
       </a>
       <a class="profile-card" href="https://t.me/Nouro1ogy" target="_blank" rel="noopener">
         <span class="p-icon tg">✈</span>
-        <span><b>Telegram</b><span>NOURology on Telegram</span></span>
-        <span class="go">→</span>
+        <span class="p-body"><b>Telegram</b><span class="p-meta">t.me/Nouro1ogy</span></span>
+        <span class="go" aria-hidden="true">›</span>
       </a>
       <a class="profile-card" href="https://github.com/nouraldeenaliramadan" target="_blank" rel="noopener">
         <span class="p-icon gh"><svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></span>
-        <span><b>GitHub</b><span>github.com/nouraldeenaliramadan</span></span>
-        <span class="go">→</span>
+        <span class="p-body"><b>GitHub</b><span class="p-meta">github.com/nouraldeenaliramadan</span></span>
+        <span class="go" aria-hidden="true">›</span>
       </a>
       <a class="profile-card" href="https://www.researchgate.net/profile/Nouraldeen-Ramadan" target="_blank" rel="noopener">
         <span class="p-icon rg">RG</span>
-        <span><b>ResearchGate</b><span>Research profile — Ain Shams University</span></span>
-        <span class="go">→</span>
+        <span class="p-body"><b>ResearchGate</b><span class="p-meta">researchgate.net/profile/Nouraldeen-Ramadan</span></span>
+        <span class="go" aria-hidden="true">›</span>
       </a>
       <a class="profile-card" href="https://scholar.google.com/citations?user=WRxP8JQAAAAJ" target="_blank" rel="noopener">
         <span class="p-icon gs">GS</span>
-        <span><b>Google Scholar</b><span>Nouraldeen Ali Ramadan — Google Scholar</span></span>
-        <span class="go">→</span>
+        <span class="p-body"><b>Google Scholar</b><span class="p-meta">scholar.google.com/citations?user=WRxP8JQAAAAJ</span></span>
+        <span class="go" aria-hidden="true">›</span>
       </a>
       <a class="profile-card" href="https://www.goodreads.com/author/show/16430552" target="_blank" rel="noopener">
         <span class="p-icon gr">g</span>
-        <span><b>Goodreads</b><span>Author page — books &amp; translations</span></span>
-        <span class="go">→</span>
+        <span class="p-body"><b>Goodreads</b><span class="p-meta">goodreads.com/author/show/16430552</span></span>
+        <span class="go" aria-hidden="true">›</span>
       </a>
       <a class="profile-card" href="https://www.noor-book.com/u/nouraldeen-ramadan/books" target="_blank" rel="noopener">
         <span class="p-icon nb">ن</span>
-        <span><b>Noor Book</b><span class="ar" lang="ar">مكتبة نور — كتب المؤلف</span></span>
-        <span class="go">→</span>
+        <span class="p-body"><b>Noor Book</b><span class="p-meta">noor-book.com/u/nouraldeen-ramadan/books</span></span>
+        <span class="go" aria-hidden="true">›</span>
       </a>
       <a class="profile-card" href="https://sites.google.com/view/nouraldeen-ramadan" target="_blank" rel="noopener">
         <span class="p-icon gs">G</span>
-        <span><b>Google Sites</b><span>Personal site — Google Sites</span></span>
-        <span class="go">→</span>
+        <span class="p-body"><b>Google Sites</b><span class="p-meta">sites.google.com/view/nouraldeen-ramadan</span></span>
+        <span class="go" aria-hidden="true">›</span>
       </a>
       <a class="profile-card" href="https://x.com/nouraldeenali19" target="_blank" rel="noopener">
         <span class="p-icon x">𝕏</span>
-        <span><b>X (Twitter)</b><span>@nouraldeenali19</span></span>
-        <span class="go">→</span>
+        <span class="p-body"><b>X (Twitter)</b><span class="p-meta">@nouraldeenali19</span></span>
+        <span class="go" aria-hidden="true">›</span>
       </a>
       <a class="profile-card" href="mailto:surgnour@gmail.com">
         <span class="p-icon mail">✉</span>
-        <span><b>Email</b><span>surgnour@gmail.com — for professional enquiries</span></span>
-        <span class="go">→</span>
+        <span class="p-body"><b>Email</b><span class="p-meta">surgnour@gmail.com</span></span>
+        <span class="go" aria-hidden="true">›</span>
       </a>
     </div>
   </section>
