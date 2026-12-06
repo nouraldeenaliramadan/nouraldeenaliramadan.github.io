@@ -436,15 +436,11 @@
     font-size:15.5px;color:var(--ink-2);line-height:1.65;
   }
   .translator-note b{color:var(--ink)}
-  .translator-note .tr-list{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:14px}
-  .translator-note .tr-item{display:grid;gap:1px}
-  .translator-note .tr-title{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif;font-weight:700;font-size:17px;line-height:1.45;color:var(--ink);text-align:right}
-  .translator-note .tr-author{font-size:13.5px;line-height:1.5;color:var(--ink-3);text-align:right}
-  @media (max-width:760px){.translator-note{padding:14px 15px}.translator-note .tr-title{font-size:16px}.translator-note .tr-author{font-size:13px}}
-  @media (min-width:761px){
-    .translator-note .tr-item{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:18px}
-    .translator-note .tr-author{text-align:left}
-  }
+  .translator-note .tr-list{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:16px}
+  .translator-note .tr-item{display:grid;gap:2px}
+  .translator-note .tr-en{font-size:13.5px;line-height:1.45;color:var(--ink-3);text-align:left;direction:ltr;letter-spacing:.01em}
+  .translator-note .tr-ar{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif;font-weight:700;font-size:17px;line-height:1.45;color:var(--ink);text-align:right;direction:rtl}
+  @media (max-width:760px){.translator-note{padding:14px 15px}.translator-note .tr-en{font-size:13px}.translator-note .tr-ar{font-size:16px}}
 
   /* Profiles */
   .profiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -737,10 +733,10 @@
     <div class="translator-note">
       <b>As a translator:</b> his translations into Arabic:
       <ul class="tr-list">
-        <li class="tr-item"><div class="tr-title" dir="rtl" lang="ar">«هلوسات»</div><div class="tr-author" dir="ltr">أوليفر ساكس (Oliver Sacks)</div></li>
-        <li class="tr-item"><div class="tr-title" dir="rtl" lang="ar">«أعد برمجة مخك»</div><div class="tr-author" dir="ltr">چون ب. أردن (John B. Arden)</div></li>
-        <li class="tr-item"><div class="tr-title" dir="rtl" lang="ar">«المخطوطة الثامنة»</div><div class="tr-author" dir="ltr">لورانس ب. براون (Lawrence B. Brown)</div></li>
-        <li class="tr-item"><div class="tr-title" dir="rtl" lang="ar">«خديعة الصهيونية»</div><div class="tr-author" dir="ltr">لورانس ب. براون (Lawrence B. Brown)</div></li>
+        <li class="tr-item"><div class="tr-en" dir="ltr" lang="en">Hallucinations (Oliver Sacks)</div><div class="tr-ar" dir="rtl" lang="ar">«هلوسات» — أوليفر ساكس</div></li>
+        <li class="tr-item"><div class="tr-en" dir="ltr" lang="en">Rewire Your Brain: Think Your Way to a Better Life (John B. Arden)</div><div class="tr-ar" dir="rtl" lang="ar">«أعد برمجة مخك» — چون ب. أردن</div></li>
+        <li class="tr-item"><div class="tr-en" dir="ltr" lang="en">The Eighth Scroll (Laurence B. Brown)</div><div class="tr-ar" dir="rtl" lang="ar">«المخطوطة الثامنة» — لورانس ب. براون</div></li>
+        <li class="tr-item"><div class="tr-en" dir="ltr" lang="en">Zion Deception (Laurence B. Brown)</div><div class="tr-ar" dir="rtl" lang="ar">«خديعة الصهيونية» — لورانس ب. براون</div></li>
       </ul>
     </div>
   </section>
