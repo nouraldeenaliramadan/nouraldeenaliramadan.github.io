@@ -336,42 +336,54 @@
     box-shadow:var(--shadow);overflow:hidden;
   }
   .clinic-top{
-    padding:28px 30px 0;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px;
+    padding:26px 30px 22px;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px;
+    background:linear-gradient(180deg, var(--teal-soft), color-mix(in srgb, var(--teal-soft) 30%, transparent));
+    border-bottom:1px solid var(--line-soft);
   }
-  .clinic-name{display:flex;gap:14px;align-items:flex-start}
+  .clinic-name{display:flex;gap:15px;align-items:flex-start;min-width:0}
   .clinic-mark{
-    width:50px;height:50px;flex:0 0 50px;border-radius:13px;background:var(--teal-soft);
-    display:grid;place-items:center;
+    width:54px;height:54px;flex:0 0 54px;border-radius:14px;
+    background:linear-gradient(135deg, var(--teal), var(--teal-2));
+    display:grid;place-items:center;color:#fff;
+    box-shadow:0 8px 18px -8px color-mix(in srgb, var(--teal) 55%, transparent);
   }
-  .clinic-mark svg{width:27px;height:27px}
+  @media (prefers-color-scheme: dark){.clinic-mark{color:#0b201c}}
+  .clinic-mark svg{width:29px;height:29px}
   .clinic h3{
-    font-family:"IBM Plex Serif",Georgia,serif;font-size:26px;line-height:1.15;margin:2px 0 2px;
+    font-family:"IBM Plex Serif",Georgia,serif;font-size:26px;line-height:1.15;margin:1px 0 0;
   }
-  .clinic h3 .ar{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;font-size:19px;color:var(--teal)}
-  .clinic-sub{font-size:14.5px;color:var(--ink-3);margin:0}
+  .clinic-ar{
+    font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;font-size:19px;color:var(--teal);
+    line-height:1.5;margin:3px 0 0;
+  }
+  .clinic-sub{font-size:14.5px;color:var(--ink-3);margin:3px 0 0}
   .clinic-badge{
+    display:inline-flex;align-items:center;gap:7px;
     font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-    color:var(--teal);background:var(--teal-soft);padding:6px 11px;border-radius:999px;white-space:nowrap;
+    color:var(--teal);background:var(--bg-card);border:1px solid var(--line);
+    padding:6px 12px;border-radius:999px;white-space:nowrap;
   }
+  .clinic-badge i{width:7px;height:7px;border-radius:50%;background:var(--teal-2);display:block}
   .clinic-grid{
-    display:grid;grid-template-columns:1fr 1fr;margin-top:22px;
-    border-top:1px solid var(--line-soft);
+    display:grid;grid-template-columns:1fr 1fr;
   }
   @media (max-width:640px){
     .clinic-grid{grid-template-columns:1fr}
-    .clinic-top{padding:22px 20px 0}
+    .clinic-top{padding:22px 20px 18px}
     .clinic-cell{padding:18px 20px 20px}
     .clinic-foot{padding:18px 20px 22px;flex-direction:column;align-items:stretch}
     .clinic-foot .btn{width:100%}
     .clinic-phone{text-align:center}
     .clinic h3{font-size:23px}
+    .clinic-mark{width:48px;height:48px;flex-basis:48px;border-radius:13px}
+    .clinic-mark svg{width:26px;height:26px}
   }
-  .clinic-cell{padding:20px 30px 22px}
+  .clinic-cell{padding:22px 30px 24px}
   .clinic-cell + .clinic-cell{border-left:1px solid var(--line-soft)}
   @media (max-width:640px){.clinic-cell + .clinic-cell{border-left:none;border-top:1px solid var(--line-soft)}}
   .clinic-label{
     font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-2);
-    display:flex;align-items:center;gap:7px;margin-bottom:8px;
+    display:flex;align-items:center;gap:7px;margin-bottom:9px;
   }
   .clinic-label svg{width:15px;height:15px;stroke:var(--teal-2)}
   .clinic-cell p{margin:0;font-size:15.5px;line-height:1.6;color:var(--ink)}
@@ -380,9 +392,14 @@
   .clinic-days span{
     font-size:13.5px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--bg-soft);
   }
+  .clinic-cell .clinic-note{
+    margin:13px 0 0;padding-top:11px;border-top:1px dashed var(--line);
+    font-size:14px;font-weight:600;line-height:1.55;color:var(--ink-2);
+  }
+  .clinic-cell .clinic-note .ar-line{font-size:14px;margin-top:2px}
   .clinic-foot{
     display:flex;flex-wrap:wrap;align-items:center;gap:14px;
-    padding:20px 30px 26px;border-top:1px solid var(--line-soft);
+    padding:20px 30px 26px;border-top:1px solid var(--line-soft);background:var(--bg-soft);
   }
   .clinic-phone{font-size:19px;font-weight:700;letter-spacing:.01em;color:var(--ink)}
   .clinic-phone small{display:block;font-size:13px;font-weight:500;color:var(--ink-3);letter-spacing:0}
@@ -622,17 +639,18 @@
       <div class="clinic-top">
         <div class="clinic-name">
           <span class="clinic-mark" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none" stroke="#0c4a41" stroke-width="2.4" stroke-linecap="round">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
               <path d="M24 6c-3 3.4-7.5 4.4-10.8 3.4C11 12 10.6 15.4 12.4 18c-1.8 2.2-2.2 5.4-.9 8.1 1.2 2.5 3.9 3.9 6.7 3.7 1 2.4 3.1 4.2 5.8 4.2V6z"/>
               <path d="M24 6c3 3.4 7.5 4.4 10.8 3.4 2.2 2.6 2.6 6 .8 8.6 1.8 2.2 2.2 5.4.9 8.1-1.2 2.5-3.9 3.9-6.7 3.7-1 2.4-3.1 4.2-5.8 4.2V6z" opacity=".45"/>
             </svg>
           </span>
           <div>
-            <h3>NOURology — Neurology Clinic <span class="ar" lang="ar">· عيادة المخ والأعصاب</span></h3>
+            <h3>NOURology — Neurology Clinic</h3>
+            <p class="clinic-ar ar" lang="ar">عيادة المخ والأعصاب</p>
             <p class="clinic-sub">Dr Nouraldeen Ali Ramadan · Neurology</p>
           </div>
         </div>
-        <span class="clinic-badge">Now booking</span>
+        <span class="clinic-badge"><i aria-hidden="true"></i>Now booking</span>
       </div>
       <div class="clinic-grid">
         <div class="clinic-cell">
@@ -652,6 +670,9 @@
           <div class="clinic-days"><span>Saturday</span><span>Tuesday</span><span>Thursday</span></div>
           <p>3:00 PM – 8:00 PM
             <span class="ar-line ar" lang="ar" dir="rtl" style="text-align:left">السبت والثلاثاء والخميس، من ٣ عصرًا إلى ٨ مساءً</span>
+          </p>
+          <p class="clinic-note">Other days by prior appointment
+            <span class="ar-line ar" lang="ar" dir="rtl" style="text-align:left">باقي الأيام بالحجز المسبق</span>
           </p>
         </div>
       </div>
