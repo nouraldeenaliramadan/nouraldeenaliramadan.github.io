@@ -24,6 +24,10 @@
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Dr Nouraldeen Ali Ramadan — Neurology Physician" />
 <meta name="twitter:description" content="Neurology physician in the Egyptian Board of Neurology, Ain Shams University graduate, author & founder of NOURology." />
+<meta property="og:image" content="https://nouraldeenaliramadan.github.io/portrait.jpg" />
+<meta name="twitter:image" content="https://nouraldeenaliramadan.github.io/portrait.jpg" />
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1514" media="(prefers-color-scheme: dark)" />
 
 <!-- Structured data for Google -->
 <script type="application/ld+json">
@@ -115,13 +119,13 @@
     --bg-card:#ffffff;
     --ink:#17211f;
     --ink-2:#43534f;
-    --ink-3:#71827d;
+    --ink-3:#5d7069;
     --line:#e2e9e6;
     --line-soft:#edf2f0;
     --teal:#0c4a41;
     --teal-2:#0f6a5b;
     --teal-soft:#eaf4f1;
-    --gold:#a87f2c;
+    --gold:#8a671f;
     --gold-soft:#faf3e0;
     --shadow:0 18px 40px -18px rgba(12,74,65,.22), 0 4px 14px -6px rgba(12,74,65,.12);
     --radius:16px;
@@ -147,6 +151,11 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
+  html,body{overflow-x:clip}
+  body{-webkit-text-size-adjust:100%}
+  img{max-width:100%}
+  a,button,.profile-card{-webkit-tap-highlight-color:transparent}
+  a,button{touch-action:manipulation}
   body{
     margin:0;
     background:var(--bg);
@@ -157,7 +166,9 @@
     -webkit-font-smoothing:antialiased;
   }
   a{color:var(--teal-2)}
-  .wrap{max-width:960px;margin:0 auto;padding:0 22px}
+  :focus-visible{outline:2px solid var(--teal-2);outline-offset:2px;border-radius:4px}
+  section[id]{scroll-margin-top:70px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px;padding-left:max(22px, env(safe-area-inset-left));padding-right:max(22px, env(safe-area-inset-right))}
   .ar{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif}
 
   /* ---------- HERO ---------- */
@@ -176,13 +187,11 @@
     padding:6px 12px;border-radius:999px;background:var(--bg-card);
   }
   .hero-eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--teal-2);display:block}
-  .hero-grid>div{container-type:inline-size}
   h1{
     font-family:"IBM Plex Serif", Georgia, serif;
-    font-size:clamp(20px, 5.8vw, 40px);
-    font-size:clamp(20px, 7cqw, 40px);
-    white-space:nowrap;
-    line-height:1.12;letter-spacing:-.015em;
+    font-size:clamp(30px, 6vw, 40px);
+    line-height:1.14;letter-spacing:-.015em;
+    text-wrap:balance;
     margin:22px 0 4px;font-weight:700;color:var(--ink);
   }
   .hero-ar{
@@ -225,7 +234,7 @@
   .portrait-card figcaption b{display:block;color:var(--ink);font-size:14.5px}
 
   .hero-facts{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 0 44px;
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 0 44px;
   }
   .hero-fact{
     background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);
@@ -234,8 +243,9 @@
   .hero-fact b{display:block;font-size:14.5px;color:var(--ink);line-height:1.35}
   .hero-fact span{display:block;font-size:13px;color:var(--ink-3);margin-top:3px;line-height:1.45}
   @media (max-width:760px){
-    .hero-grid{grid-template-columns:1fr;gap:30px;padding:40px 0 34px}
-    .portrait-card{max-width:250px;margin:0 auto}
+    .hero-grid{display:flex;flex-direction:column;gap:26px;padding:34px 0 30px}
+    .portrait-card{order:-1;max-width:232px;margin:6px auto 0}
+    .portrait-card::before{inset:10px -8px -8px 10px}
     .hero-facts{grid-template-columns:1fr;padding-bottom:34px}
     .hero-actions{flex-direction:column;align-items:stretch}
     .hero-actions .btn{width:100%}
@@ -269,6 +279,45 @@
   }
   .quicknav a:hover{border-color:var(--teal);color:var(--teal)}
 
+  /* Mobile nav bar + hamburger (bar hidden on desktop, panel replaces the
+     horizontal scroll row on mobile) */
+  .nav-bar{display:none}
+  .nav-brand{
+    font-family:"IBM Plex Serif",Georgia,serif;font-weight:700;font-size:16.5px;
+    color:var(--ink);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .nav-toggle{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;
+    min-height:44px;padding:9px 15px;border-radius:999px;cursor:pointer;
+    background:var(--bg-card);border:1px solid var(--line);color:var(--ink);
+    font:inherit;font-size:14px;font-weight:600;line-height:1;
+  }
+  .nav-toggle svg{width:19px;height:19px;stroke:currentColor}
+  .nav-toggle .icon-close{display:none}
+  .quicknav.open .nav-toggle .icon-close{display:block}
+  .quicknav.open .nav-toggle .icon-open{display:none}
+  body.nav-locked{overflow:hidden}
+  @media (max-width:760px){
+    .nav-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px}
+    .quicknav-inner{
+      position:absolute;top:100%;left:0;right:0;
+      flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:4px;
+      overflow:visible;padding-top:10px;padding-bottom:14px;
+      background:var(--bg);border-bottom:1px solid var(--line);
+      box-shadow:0 28px 34px -26px rgba(12,74,65,.35);
+      opacity:0;visibility:hidden;transform:translateY(-8px);
+      transition:opacity .22s ease, transform .22s ease, visibility 0s linear .22s;
+    }
+    .quicknav.open .quicknav-inner{
+      opacity:1;visibility:visible;transform:none;
+      transition:opacity .22s ease, transform .22s ease;
+    }
+    .quicknav a{
+      width:100%;min-height:48px;padding:12px 14px;
+      font-size:15px;border-radius:10px;justify-content:flex-start;
+    }
+  }
+
   /* ---------- SECTIONS ---------- */
   section{padding:46px 0 8px}
   .section-head{margin-bottom:18px}
@@ -284,7 +333,7 @@
     padding:26px 26px 22px;
   }
   .about-card p{margin:0 0 14px;color:var(--ink);font-size:17px;line-height:1.75;text-align:justify;hyphens:none}
-  @media (max-width:760px){.about-card p{font-size:15px}}
+  @media (max-width:760px){.about-card p{font-size:15px;text-align:left}}
   .about-card p:last-child{margin-bottom:0}
   .cred-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
   .cred{
@@ -311,21 +360,22 @@
   .t-desc{color:var(--ink-2);font-size:15px;line-height:1.55;margin:0}
 
   /* Interests */
-  .interests{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  @media (max-width:700px){.interests{grid-template-columns:repeat(2,1fr)}}
+  .interests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media (max-width:700px){.interests{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:420px){
-    .interests{grid-template-columns:1fr 1fr;gap:10px}
+    .interests{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .interest{padding:13px 13px 11px}
     .interest .dot{width:30px;height:30px;margin-bottom:8px}
     .interest b{font-size:14.5px}
     .interest span{font-size:12.5px}
     .timeline li{padding:0 0 20px 32px}
-    .footer-links a{min-height:40px}
+    .footer-links a{min-height:44px}
   }
   .interest{
     border:1px solid var(--line);background:var(--bg-card);border-radius:var(--radius);
-    padding:16px 16px 14px;
+    padding:16px 16px 14px;min-width:0;
   }
+  .interest b,.interest span{overflow-wrap:break-word}
   .interest .dot{width:34px;height:34px;border-radius:9px;background:var(--teal-soft);display:grid;place-items:center;margin-bottom:10px}
   .interest .dot svg{width:18px;height:18px;stroke:var(--teal)}
   .interest b{display:block;font-size:15.5px;line-height:1.3}
@@ -421,7 +471,7 @@
   }
 
   /* Books */
-  .books{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   @media (max-width:640px){.books{grid-template-columns:1fr}}
   .book{
     border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:var(--bg-card);
@@ -433,7 +483,7 @@
   .book-year.soon{background:var(--bg-soft);color:var(--ink-2);border-color:var(--line)}
   .book-meta{font-size:13px;font-weight:600;color:var(--teal-2);letter-spacing:.02em}
   .book p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.6}
-  .book-dl{margin-top:10px;align-self:flex-start;display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--teal);text-decoration:none;border:1px solid color-mix(in srgb, var(--teal) 30%, transparent);background:var(--teal-soft);padding:8px 12px;border-radius:8px;min-height:36px}
+  .book-dl{margin-top:10px;align-self:flex-start;display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--teal);text-decoration:none;border:1px solid color-mix(in srgb, var(--teal) 30%, transparent);background:var(--teal-soft);padding:8px 12px;border-radius:8px;min-height:44px}
   .book-dl:hover{background:var(--teal);color:#fff}
   .book-dl small{font-size:12.5px;font-weight:500;color:var(--ink-3)}
   .book-dl:hover small{color:rgba(255,255,255,.85)}
@@ -451,7 +501,7 @@
   /* Profiles */
   #profiles{padding-top:38px}
   #profiles .section-head{margin-bottom:14px}
-  .profiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .profiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   @media (max-width:640px){.profiles{grid-template-columns:1fr}}
   .profile-card{
     display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;
@@ -477,37 +527,28 @@
   .profile-card .go{margin-left:auto;flex:0 0 auto;color:var(--ink-3);font-size:15px;line-height:1;padding-left:4px}
 
   footer{margin-top:54px;border-top:1px solid var(--line);padding:26px 0 36px}
+  footer{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
   .footer-inner{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start}
   footer b{font-family:"IBM Plex Serif",Georgia,serif;font-size:17px}
   footer p{margin:4px 0 0;color:var(--ink-3);font-size:14px;line-height:1.55;max-width:520px}
   .footer-links{display:flex;flex-wrap:wrap;gap:8px}
   .footer-links a{
     font-size:14px;font-weight:600;text-decoration:none;color:var(--ink-2);
-    border:1px solid var(--line);padding:8px 12px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center;
+    border:1px solid var(--line);padding:8px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;
   }
-  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-
-/* ---------- MOBILE POLISH (8 Dec 2026) ---------- */
-html,body{overflow-x:clip}
-body{-webkit-text-size-adjust:100%}
-img{max-width:100%}
-a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-@media (max-width:760px){
-  h1{white-space:normal;font-size:clamp(27px,8.6vw,36px);line-height:1.16}
-  .portrait-card::before{inset:10px -8px -8px 10px}
-  .quicknav-inner{padding:8px 14px}
-  .quicknav a{min-height:44px;padding:10px 14px;font-size:14px}
-  .footer-links a{padding:6px 2px}
-}
-@media (max-width:480px){
-  .wrap{padding:0 16px}
-  .hero-meta{font-size:13.5px}
-  .hero-facts{gap:10px}
-  section{padding:32px 0 4px}
-  .book-dl{align-self:stretch;justify-content:center;min-height:44px}
-  .clinic-top{padding:20px 16px 16px}
-  .clinic-cell{padding:18px 16px 20px}
-}
+  /* Small phones (≤480px): tighter gutters and spacing */
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .hero-facts{gap:10px}
+    section{padding:32px 0 4px}
+    .book-dl{align-self:stretch;justify-content:center}
+    .clinic-top{padding:20px 16px 16px}
+    .clinic-cell{padding:18px 16px 20px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}
+  }
 </style>
 </head>
 <body>
@@ -536,7 +577,7 @@ a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
         </div>
       </div>
       <figure class="portrait-card">
-        <img src="portrait.jpg" alt="Portrait of Dr Nouraldeen Ali Ramadan — light grey blazer, blue shirt and glasses" width="600" height="829" />
+        <img src="portrait.jpg" alt="Portrait of Dr Nouraldeen Ali Ramadan — light grey blazer, blue shirt and glasses" width="600" height="829" decoding="async" />
         <figcaption><b>Dr Nouraldeen Ali Ramadan</b>Neurology physician in the Egyptian Board of Neurology · Founder of NOURology</figcaption>
       </figure>
     </div>
@@ -549,7 +590,15 @@ a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 </header>
 
 <nav class="quicknav" aria-label="Page sections">
-  <div class="wrap quicknav-inner">
+  <div class="wrap nav-bar">
+    <span class="nav-brand">Dr Nouraldeen Ali Ramadan</span>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="quicknav-menu" aria-label="Open menu">
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <span class="nav-toggle-label">Menu</span>
+    </button>
+  </div>
+  <div class="wrap quicknav-inner" id="quicknav-menu">
     <a href="#about">About</a>
     <a href="#background">Clinical Background</a>
     <a href="#interests">Interests</a>
@@ -897,5 +946,57 @@ a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   </div>
 </footer>
 
+<script>
+(function () {
+  var nav = document.querySelector(".quicknav");
+  if (!nav) return;
+  var btn = nav.querySelector(".nav-toggle");
+  var menu = document.getElementById("quicknav-menu");
+  if (!btn || !menu) return;
+  var label = btn.querySelector(".nav-toggle-label");
+  var links = menu.querySelectorAll("a");
+
+  function isOpen() { return nav.classList.contains("open"); }
+  function open() {
+    nav.classList.add("open");
+    btn.setAttribute("aria-expanded", "true");
+    btn.setAttribute("aria-label", "Close menu");
+    if (label) label.textContent = "Close";
+    document.body.classList.add("nav-locked");
+  }
+  function close(returnFocus) {
+    if (!isOpen()) return;
+    nav.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "Open menu");
+    if (label) label.textContent = "Menu";
+    document.body.classList.remove("nav-locked");
+    if (returnFocus) btn.focus();
+  }
+
+  btn.addEventListener("click", function () { isOpen() ? close(false) : open(); });
+  links.forEach(function (l) { l.addEventListener("click", function () { close(false); }); });
+
+  document.addEventListener("keydown", function (e) {
+    if (!isOpen()) return;
+    if (e.key === "Escape") { close(true); return; }
+    if (e.key === "Tab") {
+      var items = [btn].concat(Array.prototype.slice.call(links));
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  document.addEventListener("click", function (e) {
+    if (isOpen() && !nav.contains(e.target)) close(false);
+  });
+
+  var mq = window.matchMedia("(min-width: 761px)");
+  function onBreakpoint(e) { if (e.matches) close(false); }
+  if (mq.addEventListener) mq.addEventListener("change", onBreakpoint);
+  else if (mq.addListener) mq.addListener(onBreakpoint);
+})();
+</script>
 </body>
 </html>
