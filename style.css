@@ -433,3 +433,6 @@
 .post-back{margin:34px 0 0;padding-top:18px;border-top:1px solid var(--line)}
 .post-back a{font-weight:600;color:var(--teal-2);text-decoration:none}
 .post-back a:hover{color:var(--gold)}
+/* skip link: hidden until focused */
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--navy);color:#fff;padding:10px 16px;border-radius:0 0 var(--radius-sm) 0;font-weight:600;text-decoration:none}
+.skip:focus{left:0}
