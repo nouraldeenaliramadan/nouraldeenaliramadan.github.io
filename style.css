@@ -436,3 +436,4 @@
 /* skip link: hidden until focused */
 .skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--navy);color:#fff;padding:10px 16px;border-radius:0 0 var(--radius-sm) 0;font-weight:600;text-decoration:none}
 .skip:focus{left:0}
+.post-list time{direction:ltr;unicode-bidi:isolate}
