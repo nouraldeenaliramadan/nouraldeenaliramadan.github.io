@@ -81,10 +81,11 @@
     font-family:"IBM Plex Serif", Georgia, serif;
     font-size:clamp(20px, 5.8vw, 40px);
     font-size:clamp(20px, 7cqw, 40px);
-    white-space:nowrap;
     line-height:1.12;letter-spacing:-.015em;
     margin:22px 0 4px;font-weight:700;color:var(--ink);
+    overflow-wrap:break-word;
   }
+  .hero h1{white-space:nowrap}
   .hero-ar{
     font-size:clamp(21px, 3.4vw, 27px);font-weight:500;color:var(--teal);line-height:1.5;margin:2px 0 0;
   }
@@ -423,9 +424,9 @@
 .post-list .pm{grid-column:2;font-size:14px;color:var(--ink-2);margin-top:-2px}
 @media (max-width:560px){.post-list a{grid-template-columns:1fr}.post-list .pm{grid-column:1}}
 
-.post-main{padding:44px 0 60px;max-width:760px}
+.post-main{padding:44px 22px 60px;max-width:804px}
 .post-kicker{margin:0 0 6px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
-.post h1{font-size:clamp(26px,4.4vw,40px);margin:0 0 22px;line-height:1.5}
+.post h1{font-size:clamp(26px,4.4vw,40px);margin:0 0 22px;line-height:1.5;white-space:normal;overflow-wrap:break-word;max-width:100%}
 .post-quote{margin:0;padding:26px 26px 24px;border:1px solid var(--line);border-inline-start:4px solid var(--gold-2);border-radius:var(--radius-sm);background:var(--bg-card);font-family:"El Messiri","IBM Plex Sans Arabic",serif;font-size:clamp(19px,2.4vw,23px);line-height:2.05;color:var(--ink)}
 .post-source{margin:16px 0 0;font-size:15.5px;color:var(--ink-2)}
 .post-source cite{font-style:normal;font-weight:700;color:var(--ink)}
