@@ -429,6 +429,9 @@
     .post-list time{text-align:right}
     /* phone: give the Arabic intro its own right-aligned line instead of wrapping inside the English sentence */
     #notes .section-head p .ar{display:block;margin-top:5px}
+    /* writing page nav: keep the six section links on one row under the name + About */
+    .writing-page .site-nav .wrap{justify-content:space-between;gap:6px 6px;padding:12px 12px}
+    .writing-page .site-nav .wrap > a:nth-child(n+4){font-size:12px;letter-spacing:-0.02em}
   }
 
 .post-main{padding:44px 22px 60px;max-width:804px}
