@@ -947,11 +947,16 @@
   @media (max-width:760px){
     .clinic h3{font-size:21px}
     .clinic h3 .h3-b{display:block}
-    .clinic-cell p .addr-l1,.clinic-cell p .addr-l2{display:block;font-size:clamp(10.4px,3.2vw,13px);line-height:1.55}
+    .clinic-cell p .addr-l1,.clinic-cell p .addr-l2{display:block;font-size:clamp(10.2px,3.2vw,12.6px);line-height:1.55}
   }
   @media (max-width:400px){
     .clinic-cell{padding:18px 12px 20px}
-    .clinic-cell p .addr-l1,.clinic-cell p .addr-l2{font-size:10.2px}
+  }
+  /* phones: note links hug their own text, CTA labels stay on one line */
+  @media (max-width:760px){
+    .hero-actions .latest-note a{width:fit-content;margin-left:auto}
+    .hero-cta .btn{font-size:clamp(11.2px,3.35vw,13.5px);padding:9px 10px;gap:6px}
+    .hero-cta .btn[href="#clinic"]{white-space:nowrap}
   }
 </style>
 </head>
@@ -1635,4 +1640,4 @@
 })();
 </script>
 </body>
-      </html>
+</html>
