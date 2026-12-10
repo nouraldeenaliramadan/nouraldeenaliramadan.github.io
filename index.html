@@ -504,14 +504,6 @@
     .hero-actions .latest-note .ln-k{display:block;white-space:normal;margin-bottom:2px}
     .hero-actions .latest-note a{display:block;margin-top:7px;font-size:15px;line-height:1.5}
     .hero-actions .latest-note > span:not(.ln-k){display:none}
-    /* clinic block on phones: heading breaks after the dash, English address holds exactly two lines */
-    .clinic h3{font-size:21px}
-    .clinic h3 .h3-b{display:block}
-    .clinic-cell p .addr-l1,.clinic-cell p .addr-l2{display:block}
-    .clinic-cell p .addr-l1,.clinic-cell p .addr-l2{font-size:clamp(10.4px,3.2vw,13px);line-height:1.55}
-  }
-  @media (max-width:400px){
-    .clinic-cell{padding:18px 12px 20px}
   }
 
   /* ---------- SECTION CARDS + SHOWCASE ---------- */
@@ -951,6 +943,16 @@
     *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}
   }
 
+  /* clinic block on phones: heading breaks after the dash, English address holds exactly two lines */
+  @media (max-width:760px){
+    .clinic h3{font-size:21px}
+    .clinic h3 .h3-b{display:block}
+    .clinic-cell p .addr-l1,.clinic-cell p .addr-l2{display:block;font-size:clamp(10.4px,3.2vw,13px);line-height:1.55}
+  }
+  @media (max-width:400px){
+    .clinic-cell{padding:18px 12px 20px}
+    .clinic-cell p .addr-l1,.clinic-cell p .addr-l2{font-size:10.2px}
+  }
 </style>
 </head>
 <body>
@@ -1633,4 +1635,4 @@
 })();
 </script>
 </body>
-</html>
+      </html>
