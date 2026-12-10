@@ -417,6 +417,7 @@
   .hero-actions{display:flex;flex-wrap:wrap;gap:10px;grid-column:2}
   .hero-actions .latest-note{flex:1 1 100%;margin:2px 0 0;font-size:14px;line-height:1.7;color:#9db8cc;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
   .hero-actions .latest-note .ln-k{color:#e3c565;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+  .hero-actions .latest-note .ln-d{unicode-bidi:isolate}
   .hero-actions .latest-note a{color:#eef3f6;text-decoration:none;border-bottom:1px solid rgba(227,197,101,.45)}
   .hero-actions .latest-note a:hover{color:var(--gold-bright);border-bottom-color:var(--gold-bright)}
   .btn{
@@ -498,6 +499,11 @@
     .hero-actions .btn{flex:1 1 120px;min-height:44px;padding:9px 12px;font-size:13.5px}
     .hero-facts{grid-template-columns:1fr;padding-bottom:28px}
     .hero-wave{height:16px}
+    /* latest note on phones: label+date on their own line, each post on its own right-aligned line */
+    .hero-actions .latest-note{display:block;direction:rtl;text-align:right;margin-top:8px;line-height:1.6}
+    .hero-actions .latest-note .ln-k{display:block;white-space:normal;margin-bottom:2px}
+    .hero-actions .latest-note a{display:block;margin-top:7px;font-size:15px;line-height:1.5}
+    .hero-actions .latest-note .ln-sep{display:none}
   }
 
   /* ---------- SECTION CARDS + SHOWCASE ---------- */
@@ -1007,7 +1013,7 @@
         <p class="hero-tagline">&ldquo;Exploring the brain, the mind, and the stories we carry...&rdquo;</p>
         <div class="hero-meta">
           <span>El-Santa, Gharbia — Egypt</span>
-          <span aria-hidden="true">·</span>
+          <span class="ln-sep" aria-hidden="true">·</span>
           <span>Faculty of Medicine, Ain Shams University</span>
         </div>
       </div>
@@ -1027,7 +1033,7 @@
         <a class="btn btn-outline" href="#clinic">The Clinic</a>
         <a class="btn btn-outline" href="writing.html">Writing &amp; notes →</a>
         <a class="btn btn-outline" href="mailto:surgnour@gmail.com">Email</a>
-        <p class="latest-note"><span class="ln-k">آخر المنشورات · 10 Dec 2026</span> <a href="posts/2026-12-10-2.html" lang="ar" dir="rtl">ذكرى ضبابية من زمنٍ سحيق</a> <span aria-hidden="true">·</span> <a href="posts/2026-12-10.html" lang="ar" dir="rtl">نغمةٌ لا تكاد تتغيّر</a></p>
+        <p class="latest-note"><span class="ln-k" dir="rtl">آخر المنشورات · <span class="ln-d" dir="ltr">10 Dec 2026</span></span> <a href="posts/2026-12-10-2.html" lang="ar" dir="rtl">ذكرى ضبابية من زمنٍ سحيق</a> <span aria-hidden="true">·</span> <a href="posts/2026-12-10.html" lang="ar" dir="rtl">نغمةٌ لا تكاد تتغيّر</a></p>
       </div>
     </div>
     <div class="hero-facts">
