@@ -85,7 +85,7 @@
     margin:22px 0 4px;font-weight:700;color:var(--ink);
     overflow-wrap:break-word;
   }
-  .hero h1{white-space:nowrap}
+  @media (min-width:521px){.hero h1{white-space:nowrap}}
   .hero-ar{
     font-size:clamp(21px, 3.4vw, 27px);font-weight:500;color:var(--teal);line-height:1.5;margin:2px 0 0;
   }
