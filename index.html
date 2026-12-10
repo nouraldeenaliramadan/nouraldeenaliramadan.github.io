@@ -503,7 +503,15 @@
     .hero-actions .latest-note{display:block;direction:rtl;text-align:right;margin-top:8px;line-height:1.6}
     .hero-actions .latest-note .ln-k{display:block;white-space:normal;margin-bottom:2px}
     .hero-actions .latest-note a{display:block;margin-top:7px;font-size:15px;line-height:1.5}
-    .hero-actions .latest-note .ln-sep{display:none}
+    .hero-actions .latest-note > span:not(.ln-k){display:none}
+    /* clinic block on phones: heading breaks after the dash, English address holds exactly two lines */
+    .clinic h3{font-size:21px}
+    .clinic h3 .h3-b{display:block}
+    .clinic-cell p .addr-l1,.clinic-cell p .addr-l2{display:block}
+    .clinic-cell p .addr-l1,.clinic-cell p .addr-l2{font-size:clamp(10.4px,3.2vw,13px);line-height:1.55}
+  }
+  @media (max-width:400px){
+    .clinic-cell{padding:18px 12px 20px}
   }
 
   /* ---------- SECTION CARDS + SHOWCASE ---------- */
@@ -1013,7 +1021,7 @@
         <p class="hero-tagline">&ldquo;Exploring the brain, the mind, and the stories we carry...&rdquo;</p>
         <div class="hero-meta">
           <span>El-Santa, Gharbia — Egypt</span>
-          <span class="ln-sep" aria-hidden="true">·</span>
+          <span aria-hidden="true">·</span>
           <span>Faculty of Medicine, Ain Shams University</span>
         </div>
       </div>
@@ -1304,7 +1312,7 @@
             </svg>
           </span>
           <div>
-            <h3>NOURology — Neurology Clinic</h3>
+            <h3>NOURology — <span class="h3-b">Neurology Clinic</span></h3>
             <p class="clinic-ar ar" lang="ar">عيادة المخ والأعصاب</p>
             <p class="clinic-sub">Dr Nouraldeen Ali Ramadan · Neurology</p>
           </div>
@@ -1317,8 +1325,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
             Location
           </div>
-          <p>Mit Haway, El-Santa Centre, Gharbia, Egypt — beside the Agricultural Bank, Center El-Khedewy Street.
-            <span class="ar-line ar" lang="ar" dir="rtl" style="text-align:left">ميت حواي، مركز السنطة، الغربية — بجوار البنك الزراعي، شارع سنتر الخديوي</span>
+          <p><span class="addr-l1">Mit Haway, El-Santa Centre, Gharbia, Egypt -</span> <span class="addr-l2">beside the Agricultural Bank, Center El-Khedewy Street</span>
+            <span class="ar-line ar" lang="ar" dir="rtl">ميت حواي مركز السنطة، الغربية - بجوار البنك الزراعي شارع سنتر الخديوي</span>
           </p>
         </div>
         <div class="clinic-cell">
@@ -1328,10 +1336,10 @@
           </div>
           <div class="clinic-days"><span>Saturday</span><span>Tuesday</span><span>Thursday</span></div>
           <p>3:00 PM – 8:00 PM
-            <span class="ar-line ar" lang="ar" dir="rtl" style="text-align:left">السبت والثلاثاء والخميس، من ٣ عصرًا إلى ٨ مساءً</span>
+            <span class="ar-line ar" lang="ar" dir="rtl">السبت والثلاثاء والخميس، من ٣ عصرًا إلى ٨ مساءً</span>
           </p>
           <p class="clinic-note">Other days by prior appointment
-            <span class="ar-line ar" lang="ar" dir="rtl" style="text-align:left">باقي الأيام بالحجز المسبق</span>
+            <span class="ar-line ar" lang="ar" dir="rtl">باقي الأيام بالحجز المسبق</span>
           </p>
         </div>
       </div>
