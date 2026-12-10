@@ -937,45 +937,6 @@
     *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}
   }
 
-
-  /* narrow-screen hero: portrait on top, name on one line underneath */
-  @media (max-width:760px){
-    .hero .hero-grid{
-      display:grid;
-      grid-template-columns:minmax(0,1fr);
-      grid-template-areas:
-        "card"
-        "eyebrow"
-        "name"
-        "ar"
-        "role"
-        "rule"
-        "tag"
-        "meta"
-        "cta"
-        "actions";
-      column-gap:0;row-gap:0;padding:24px 0 20px;align-items:start;
-    }
-    .hero .hero-grid .portrait-card{
-      grid-area:card;grid-row:auto;order:0;justify-self:center;
-      width:min(100%,220px);max-width:220px;margin:0 0 18px;
-    }
-    .hero .hero-grid .hero-text{display:contents}
-    .hero .hero-grid .hero-eyebrow{grid-area:eyebrow;justify-self:start;margin:0 0 2px}
-    .hero .hero-grid h1{
-      grid-area:name;
-      white-space:nowrap;text-wrap:nowrap;
-      font-size:clamp(16px,6.1vw,26px);
-      line-height:1.2;margin:10px 0 2px;max-width:100%;
-    }
-    .hero .hero-grid .hero-ar{grid-area:ar}
-    .hero .hero-grid .hero-role{grid-area:role}
-    .hero .hero-grid .tag-rule{grid-area:rule}
-    .hero .hero-grid .hero-tagline{grid-area:tag}
-    .hero .hero-grid .hero-meta{grid-area:meta}
-    .hero .hero-grid .hero-cta{grid-area:cta}
-    .hero .hero-grid .hero-actions{grid-area:actions}
-  }
 </style>
 </head>
 <body>
@@ -1658,4 +1619,4 @@
 })();
 </script>
 </body>
-  </html>
+</html>
