@@ -285,6 +285,52 @@
     *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important}
   }
 
+  /* ---------- INTERVIEW VIDEO ---------- */
+  .video-card{
+    max-width:760px;background:var(--bg-card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);
+  }
+  .video-frame{
+    position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;
+    background:linear-gradient(160deg,var(--navy-2),var(--navy-deep));
+    border:1px solid var(--line-soft);
+  }
+  @supports not (aspect-ratio:16/9){
+    .video-frame{height:0;padding-top:56.25%}
+  }
+  .video-facade{
+    position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;
+    background:transparent;cursor:pointer;display:block;
+  }
+  .video-thumb{width:100%;height:100%;object-fit:cover;display:block;opacity:.94;transition:opacity .15s ease, transform .35s ease}
+  .video-facade:hover .video-thumb{opacity:1;transform:scale(1.02)}
+  .video-play{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:rgba(10,33,56,.74);border:2px solid var(--gold-bright);color:var(--gold-bright);
+    font-size:24px;line-height:1;padding-inline-start:4px;
+    box-shadow:0 16px 34px -14px rgba(0,0,0,.75);transition:background .15s ease,color .15s ease;
+  }
+  .video-facade:hover .video-play{background:var(--gold-bright);color:#241a03}
+  .video-badge{
+    position:absolute;inset-inline-end:10px;bottom:10px;direction:ltr;
+    background:rgba(5,15,26,.84);color:#fff;font-size:12.5px;font-weight:700;
+    padding:3px 8px;border-radius:6px;letter-spacing:.03em;
+  }
+  .video-iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  .video-caption{
+    font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif;
+    font-size:16px;line-height:2.05;color:var(--ink-2);margin:14px 2px 0;
+  }
+  .video-links{margin:10px 2px 2px;font-size:15px;font-weight:600}
+  .video-links a{text-decoration:none;color:var(--teal-2)}
+  .video-links a:hover{color:var(--gold)}
+  @media (max-width:480px){
+    .video-card{padding:10px}
+    .video-play{width:58px;height:58px;font-size:20px}
+    .video-caption{font-size:15px}
+  }
+
 </style>
 </head>
 <body>
@@ -375,6 +421,28 @@
     </div>
   </section>
 
+  <section aria-labelledby="book-video">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="rule"></div>
+        <h2 class="ar-display" id="book-video" dir="rtl" lang="ar" style="text-align:left">حوار عن الكتاب</h2>
+      </div>
+      <div class="video-card">
+        <div class="video-frame" id="interview-video" data-video-id="k0UBcO3BQm8">
+          <button class="video-facade" type="button" aria-label="تشغيل الفيديو: حوار مع مجلة «قعدة مبدعين» عن العالم من عين ذبابة">
+            <img class="video-thumb" src="https://i.ytimg.com/vi/k0UBcO3BQm8/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" onerror="this.style.display='none'">
+            <span class="video-play" aria-hidden="true">&#9654;</span>
+            <span class="video-badge">1:47</span>
+          </button>
+        </div>
+        <p class="video-caption ar" dir="rtl" lang="ar">حوار مع مجلة «قعدة مبدعين» عن مجموعة «العالم من عين ذبابة»، وعن العلاقة بين الطب والكتابة.</p>
+        <p class="video-caption ar" dir="rtl" lang="ar">تحدثت فيه عن الكتاب وعن أسئلته، وعن المسافة التي تبدو بعيدة بين سماعة الطبيب وقلم الكاتب.</p>
+        <p class="video-links ar" dir="rtl" lang="ar"><a href="https://qaedt-mubdeyn.blogspot.com/2026/12/blog-post_17.html" target="_blank" rel="noopener">الحوار المكتوب كاملًا على مجلة «قعدة مبدعين» &#8592;</a></p>
+        <noscript><p class="video-caption ar" dir="rtl" lang="ar"><a href="https://youtu.be/k0UBcO3BQm8" target="_blank" rel="noopener">شاهد الفيديو على يوتيوب</a></p></noscript>
+      </div>
+    </div>
+  </section>
+
   <section aria-labelledby="book-details">
     <div class="wrap">
       <div class="section-head">
@@ -429,5 +497,26 @@
   </a>
 </nav>
 
+<script>
+(function(){
+  var box = document.getElementById('interview-video');
+  if (!box) return;
+  var btn = box.querySelector('.video-facade');
+  if (!btn) return;
+  btn.addEventListener('click', function(){
+    var id = box.getAttribute('data-video-id');
+    var f = document.createElement('iframe');
+    f.className = 'video-iframe';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+    f.title = 'حوار مع مجلة «قعدة مبدعين»: العالم من عين ذبابة والعلاقة بين الطب والكتابة';
+    f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    f.setAttribute('allowfullscreen', '');
+    f.loading = 'lazy';
+    box.innerHTML = '';
+    box.appendChild(f);
+  });
+})();
+</script>
 </body>
 </html>
