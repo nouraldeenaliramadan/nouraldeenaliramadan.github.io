@@ -1,0 +1,12 @@
+// node render.js outDir part parts [scale]  -> outDir/clean_XX.mp4 + outDir/label_XX.mp4
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),p=require('path');const{spawn}=require('child_process');
+const[,,out,part,parts]=process.argv;const A=+process.argv[5]||0,B=+process.argv[6]||0;fs.mkdirSync(out,{recursive:true});
+const enc=n=>{const f=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','17','-g','60','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-video_track_timescale','30000',p.join(out,n)],{stdio:['pipe','inherit','inherit']});return f};
+const id=String(part).padStart(3,'0');const E={clean:enc(`clean_${id}.mp4`),label:enc(`label_${id}.mp4`)};
+const sv=http.createServer((q,r)=>{if(q.method=='POST'){const c=[];q.on('data',d=>c.push(d));q.on('end',()=>{const w=E[q.url.slice(1)].stdin;w.write(Buffer.concat(c))?r.end():w.once('drain',()=>r.end())});return}
+ const f=p.join(__dirname,decodeURI(q.url.split('?')[0]));if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.setHeader('content-type',{'.js':'text/javascript','.html':'text/html'}[p.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(r)}).listen(0,async()=>{
+ const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const g=await b.newPage();g.on('pageerror',e=>{console.log(e.stack);process.exit(1)});
+ await g.goto(`http://localhost:${sv.address().port}/view.html`);await g.waitForFunction('window.ready',null,{timeout:180000});
+ const N=await g.evaluate(()=>Math.round(window.dur*30));const a=B?A:Math.round(N*part/parts),z=B||Math.round(N*(+part+1)/parts);const t0=Date.now();
+ for(let i=a;i<z;i+=60){await g.evaluate(async([i,z])=>{const J=c=>new Promise(r=>c.toBlob(r,'image/jpeg',.96));for(let k=i;k<z;k++){window.frame(k/30);const[x,y]=await Promise.all([J(window.cleanCanvas),J(document.getElementById('out'))]);await Promise.all([fetch('/clean',{method:'POST',body:x}),fetch('/label',{method:'POST',body:y})])}},[i,Math.min(z,i+60)])}
+ console.log(id,z-a,'frames',((Date.now()-t0)/(z-a)).toFixed(0),'ms/frame');for(const k in E){E[k].stdin.end();await new Promise(r=>E[k].on('close',r))}await b.close();sv.close()});

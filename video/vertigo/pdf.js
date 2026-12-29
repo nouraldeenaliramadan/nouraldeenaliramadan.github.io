@@ -1,0 +1,3 @@
+const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();const u='file://'+__dirname+'/out/';
+await p.goto(u+'script.html');await p.evaluate(()=>document.fonts.ready);await p.pdf({path:'out/script.pdf',preferCSSPageSize:true,printBackground:true});
+await p.setViewportSize({width:1000,height:700});await p.goto(u+'teleprompter.html');await p.evaluate(()=>{document.fonts.ready;scrollTo(0,300)});await p.waitForTimeout(500);await p.screenshot({path:'../an/tp.png'});const y0=await p.evaluate(()=>scrollY);await p.click('#g');await p.waitForTimeout(2000);console.log('teleprompter scrolled',await p.evaluate(()=>scrollY)-y0);await b.close()})()
