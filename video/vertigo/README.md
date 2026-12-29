@@ -8,6 +8,7 @@ Vertical 1080×1920, 30 fps, about 12 min. Every frame is computed from `timing.
 | `core.js`, `anatomy.js`, `sets.js`, `film.js` | Shader and helpers, head and labyrinth, macula/canal/body/artery sets, shots and presenter path |
 | `render.js`, `run_render.sh`, `build.sh` | Render 48 resumable parts (labelled and text-free), join them |
 | `export.js`, `docs.py`, `pdf.js` | Thumbnails and presenter path, script PDF, teleprompter, SRT |
+| `logo_overlay.png` | Channel logo, burned into every frame of the labelled version by `render.js` |
 | `ambient.py` | Original synthesised ambient bed |
 | `sync.py`, `test_sync.py` | Align the script to a recording and write a new `timing.json` |
 | `presenter.py` | Put the recording in the moving circle (crop and uniform scale only) |
