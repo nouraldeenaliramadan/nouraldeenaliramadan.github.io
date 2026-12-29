@@ -1,17 +1,19 @@
 # NOURology: dizziness and vertigo film
 
-Vertical 1080×1920, 30 fps, about 12 min. Every frame is computed from `timing.json`, so the film can be re-timed to the presenter's voice.
+Vertical 1080×1920, 30 fps, about 14 min. Every frame is computed from `timing.json`, so the film can be re-timed to the presenter's voice.
 
 | File | Role |
 |---|---|
 | `script.py` | Narration, visuals, delivery notes. Running it writes `timing.json` |
 | `core.js`, `anatomy.js`, `sets.js`, `film.js` | Shader and helpers, head and labyrinth, macula/canal/body/artery sets, shots and presenter path |
-| `render.js`, `run_render.sh`, `build.sh` | Render 48 resumable parts (labelled and text-free), join them |
+| `render.js`, `run_render.sh`, `build.sh` | Render 56 resumable parts (labelled and text-free), join them |
 | `export.js`, `docs.py`, `pdf.js` | Thumbnails and presenter path, script PDF, teleprompter, SRT |
 | `logo_overlay.png` | Channel logo, burned into every frame of the labelled version by `render.js` |
 | `ambient.py` | Original synthesised ambient bed |
 | `sync.py`, `test_sync.py` | Align the script to a recording and write a new `timing.json` |
 | `presenter.py` | Put the recording in the moving circle (crop and uniform scale only) |
+| `reels.sh` | Cut the four plain-language clips (scenes lay1-lay4) out of a finished film |
+| `ovl.js` | Check that no word box or presenter circle lies on rendered anatomy |
 | `qc.js` | Layout collisions and Epley debris path over the whole timeline |
 
 ## Build
@@ -20,7 +22,7 @@ npm i three @fontsource/el-messiri @fontsource/ibm-plex-sans-arabic   # needs Pl
 pip install numpy scipy opencv-python faster-whisper
 export NODE_PATH=$(npm root -g)
 python script.py && node export.js thumbs && python docs.py && node pdf.js
-python ambient.py out/ambient.wav 726.87
+python ambient.py out/ambient.wav 859.4667
 ./run_render.sh out/parts && ./build.sh out/parts out/final
 ```
 ## With a recording

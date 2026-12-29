@@ -80,3 +80,40 @@ export async function head(){
  g.look=(o={})=>{for(const k of g.keys){const M=g[k].m,v=o[k]??(k=='teeth'?o.mand:0)??0,a=Array.isArray(v)?v[0]:v,e=Array.isArray(v)?v[1]:0,c=Array.isArray(v)?v[2]:null;g[k].visible=a>.005;M.uOp.value=a;M.uEm.value=e||0;M.uEmi.value.set(c||C.gold);M.uHiA.value=0;M.uPulse.value=0;M.uWA.value=0;M.uFres.value=k=='skin'?1:(o.xr?.[k]??0);M.uGh.value=k=='skin'?0:(o.xr?.[k]??0);M.uCol.value.set(g[k].base.col)}
   g.eyes.forEach(e=>{e.visible=(o.eyes??0)>.01;e.fade.value=o.eyes??0;e.gaze(0,0,0)});g.labs.forEach((l,i)=>{const q=o.lab?.[i]??o.lab??0;l.holder.visible=q!==0;if(q)l.look(typeof q=='number'?{op:q}:q);l.traverse(m=>{if(m.isMesh)m.material.depthTest=!o.labTop})});g.rotation.set(0,0,0);g.position.set(0,0,0)};
  g.look();return g;}
+// ---------- hero view of the three canals, in the canal frame (lateral canal horizontal, the two vertical canals at right angles) ----------
+export const HN={lat:V(0,1,0),ant:V(s2,0,-s2),post:V(s2,0,s2)};
+export function hero(){const g=new T.Group();g.k={};
+ const latC=new T.CatmullRomCurve3([V(.55,1.25,.95),...arc(V(2.0,.95,-.45),V(1,0,0),V(0,0,1),2.45,2.2,-2.2,18),V(-.2,.55,-1.6)],false,'centripetal');
+ const DEF={lat:[latC,.09,V(2.0,.95,-.45),'#e58a6c','#7a2a1c','#ffc3a8'],ant:[LAB.ant,.93,V(.35,3.45,-.3),'#d79a35','#6e420c','#ffd48a'],post:[LAB.post,.93,V(.1,.9,-3.3),'#74c4b6','#1f6458','#c9f7ec']};
+ const cap=u=>Math.sqrt(clamp(Math.min(u,1-u)*60+.02));
+ for(const k in DEF){const[cu,at,ctr,col,deep,rim]=DEF[k],n=HN[k];const amp=(u,w)=>Math.exp(-(((u-at)/w)**2));const q={};
+  // bony canal (ghost), membranous duct (wet glass), endolymph core
+  q.bone=mesh(tube(cu,u=>(.70+.40*amp(u,.055))*cap(u),{seg:180,rad:30}),mat({col:'#d9c7a8',deep:'#6b5a40',rim:'#f4e4c6',fres:1,op:.10,spec:.25,gloss:40}),{order:5});
+  q.duct=mesh(tube(cu,u=>(.46+.44*amp(u,.05))*cap(u),{seg:260,rad:40}),mat({col,deep,rim,fres:.62,op:.62,spec:1.15,gloss:130,vein:.55,vs:1.9,nf:1,emi:col}),{order:4});
+  q.core=mesh(tube(cu,u=>(.27+.20*amp(u,.05))*cap(u),{seg:260,rad:28}),mat({col,deep,rim,spec:.8,gloss:80,emi:col,pcol:rim,pk:7,pw:.12,side:T.FrontSide}),{order:1});
+  // crista ampullaris + cupula across the ampulla
+  const p=cu.getPointAt(at),tg=cu.getTangentAt(at),out=p.clone().sub(ctr);out.addScaledVector(tg,-out.dot(tg)).normalize();const B=new T.Matrix4().makeBasis(tg.clone(),out.clone(),tg.clone().cross(out));
+  const pl=(r,off)=>{const e=new T.SphereGeometry(1,36,26);e.scale(...r);e.applyMatrix4(B);e.translate(p.x+out.x*off,p.y+out.y*off,p.z+out.z*off);return e};
+  q.crista=mesh(pl([.20,.24,.52],.60),mat({col:'#c8413a',deep:'#5a1210',rim:'#ffb39c',spec:.6,gloss:50,noise:.3,nf:5}),{order:1});
+  q.cup=mesh(pl([.10,.62,.62],.06),mat({col:'#f7e2b4',deep:'#a07b3c',rim:'#fff4d6',fres:.45,op:.6,spec:.7,gloss:70}),{order:2});
+  const st=p.clone().addScaledVector(out,.8);q.nerve=mesh(merge(Array.from({length:7},(_,i)=>{const j=m=>hash(i*3.7+m+at*50)-.5;const a=st.clone().add(V(j(1)*.35,j(2)*.35,j(3)*.35));return tube([a,a.clone().addScaledVector(out,.7).add(V(-.9,-.3,0)),V(-2.9+j(4)*.6,-.4+j(5)*.8,.4+j(6)*.8),V(-4.6,-.2+j(5)*.5,.6+j(6)*.5)],.05,{seg:44,rad:7})})),mat({col:'#f1d9a4',deep:'#9a6a2c',rim:'#ffeccb',spec:.3,pk:1.4,pw:.09,side:T.FrontSide}),{order:1});
+  // the plane the canal lies in: pane + engraved grid
+  const e1=k=='lat'?V(1,0,0):V(0,1,0),e2=n.clone().cross(e1).normalize(),S=3.9;const at2=(a,b)=>ctr.clone().addScaledVector(e1,a*S).addScaledVector(e2,b*S);const fr=[];
+  for(let i=-4;i<=4;i++){const w=Math.abs(i)==4?.030:.010;fr.push(tube([at2(i/4,-1),at2(i/4,0),at2(i/4,1)],w,{seg:2,rad:6}),tube([at2(-1,i/4),at2(0,i/4),at2(1,i/4)],w,{seg:2,rad:6}))}
+  q.grid=mesh(merge(fr),mat({col,deep:col,rim,tr:true,op:.8,side:T.FrontSide}),{order:0});
+  const pg=new T.BufferGeometry(),c4=[at2(-1,-1),at2(1,-1),at2(1,1),at2(-1,1)];pg.setAttribute('position',new T.Float32BufferAttribute(c4.flatMap(v=>[v.x,v.y,v.z]),3));pg.setAttribute('normal',new T.Float32BufferAttribute(c4.flatMap(()=>[n.x,n.y,n.z]),3));pg.setIndex([0,1,2,0,2,3]);
+  q.pane=mesh(pg,mat({col,deep:col,rim:'#000000',tr:true,op:.10,side:T.DoubleSide}),{order:0});
+  // sense of the curve about n, and its length in units of canal radius: converts relative rotation to fluid travel along uv.x
+  const m=cu.getPointAt(.5),R=m.clone().sub(ctr);q.sg=Math.sign(cu.getTangentAt(.5).dot(n.clone().cross(R)));q.gain=R.length()/cu.getLength();q.ctr=ctr;q.at=p;q.top=m;q.n=n;
+  for(const x of['pane','grid','core','cup','crista','nerve','duct','bone'])g.add(q[x]);g.k[k]=q}
+ g.gang=mesh(merge([ell(V(-4.8,-.2,.6),[.7,.34,.34]),...Array.from({length:12},(_,i)=>{const j=m=>hash(i*5.3+m+900)-.5;return tube([V(-4.6,-.2+j(1)*.4,.6+j(2)*.4),V(-6,0+j(3)*.5,.7+j(4)*.5),V(-9,.4+j(3)*.6,.9+j(4)*.6),V(-14,.9+j(3)*.7,1.2+j(4)*.7)],.055,{seg:30,rad:7})})]),mat({col:'#f1d9a4',deep:'#9a6a2c',rim:'#ffeccb',spec:.3,noise:.25,nf:3,side:T.FrontSide}),{order:1});g.add(g.gang);
+ const mm=()=>mat({col:'#d9a294',deep:'#7d3a33',rim:'#f3d2c2',fres:.6,op:.6,spec:1,gloss:110,vein:.5,vs:1.5,nf:1});
+ g.ves=['a','b','c'].map((_,i)=>{const x=mesh(i==0?ell(LAB.utr,[1.25,1.0,2.0],new T.Euler(-.2,0,0)):i==1?tube([LAB.crusTop,V(-1.15,2.1,-1.6),LAB.crusBot,V(-.5,.7,-.8)],.52,{seg:40,rad:28}):ell(LAB.sac,[.95,1.0,1.05]),mm(),{order:4});g.add(x);return x});
+ // on = 0..1 present, act = 0..1 stimulation, plane = 0..1, th = head angle about the canal axis (rad)
+ g.set=(o={})=>{for(const k in g.k){const q=g.k[k],s=o[k]||{},a=s.on??1,e=s.act??0,pn=s.plane??0,dm=s.dim??0;
+   q.duct.m.uOp.value=.62*a*(1-.45*dm);q.duct.m.uEm.value=.05+.32*e;q.bone.m.uOp.value=.12*a*(1-.5*dm);
+   q.core.m.uOp.value=a;q.core.visible=a>.02;q.core.m.uEm.value=.12+.55*e;q.core.m.uPulse.value=(.10+.95*e)*a;q.core.m.uPT.value=-q.sg*(s.th??0)*q.gain*7*2.2+(o.idle??0);
+   q.core.m.uCol.value.set(q.core.m.c0||(q.core.m.c0='#'+q.core.m.uCol.value.getHexString())).lerp(new T.Color('#6d5a4c'),dm*.6);
+   for(const x of['crista','nerve'])q[x].m.uOp.value=a;q.crista.visible=q.nerve.visible=a>.5;q.nerve.m.uPulse.value=e*1.1;q.nerve.m.uPT.value=o.pt??0;q.cup.m.uOp.value=.6*a;
+   const sh=(1-pn)*5;for(const x of['pane','grid']){q[x].position.copy(q.n).multiplyScalar(sh);q[x].visible=pn>.01}q.pane.m.uOp.value=.13*pn*(1+e*.8);q.grid.m.uOp.value=.75*pn}};
+ g.set();return g}
