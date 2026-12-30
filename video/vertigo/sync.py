@@ -35,6 +35,7 @@ def align(words,beats):
             i-=1;j-=1
         elif k==1:i-=1
         else:j-=1
+    align.words=[]
     first={};last={};cnt={}
     pos={};used=set(hit.values())
     for si,b in enumerate(own):pos.setdefault(b,[]).append(si)
@@ -44,6 +45,10 @@ def align(words,beats):
             q,w=h[0];lead=min(q-ix[0],3)
             while lead and w>0 and (w-1) not in used and words[w][1]-words[w-1][2]<.28:w-=1;lead-=1   # step back over mis-heard opening words, never across a pause
             first[b]=words[w][1];q,w=h[-1];last[b]=words[min(len(words)-1,w+min(ix[-1]-q,3))][2]
+    # onset of every script word (heard ones; the rest interpolated) so that labels inside a sentence land on their word
+    for b,ix in sorted(pos.items()):
+        k=[(q-ix[0],words[hit[q]][1]) for q in ix if q in hit]
+        align.words.append([round(float(v),2) for v in np.interp(range(len(ix)+1),[a for a,_ in k]+[len(ix)],[t for _,t in k]+[last[b]])] if k else [])
     return first,last,cnt
 def retime(tm,first,last,cnt,total):
     B=[(s,b) for s in tm['scenes'] for b in s['beats']];st=[first.get(i) for i in range(len(B))]
@@ -56,7 +61,7 @@ def retime(tm,first,last,cnt,total):
             if a is None:st[i]=max(0,st[z]-(old[z]-old[i]))
             elif z is None:st[i]=st[a]+old[i]-old[a]
             else:st[i]=st[a]+(st[z]-st[a])*(old[i]-old[a])/(old[z]-old[a])
-    for i,(s,b) in enumerate(B):b['start']=round(st[i],2);b['end']=round(min(last.get(i) or st[i]+3,st[i+1]-.05 if i+1<len(st) else 1e9),2);b['heard']=round(cnt.get(i,0),2)
+    for i,(s,b) in enumerate(B):b['start']=round(st[i],2);b['end']=round(min(last.get(i) or st[i]+3,st[i+1]-.05 if i+1<len(st) else 1e9),2);b['heard']=round(cnt.get(i,0),2);w=align.words[i] if len(align.words)>i else [];b['w']=[round(max(0,x-b['start']),2) for x in w]
     k=0
     for n,s in enumerate(tm['scenes']):
         s['start']=0 if n==0 else round((s['beats'][0]['start']-.6)*30)/30
